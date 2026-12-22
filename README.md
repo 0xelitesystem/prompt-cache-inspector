@@ -90,9 +90,9 @@ This models **Anthropic's documented prefix caching only.** Other providers impl
 
 ## Facts verified against
 
-Confirmed on 2026-08-07 against these primary sources, and stamped with that date on the page:
+Confirmed against these primary sources. Prices, multipliers, minimums, breakpoint limits, the lookback window and the ITPM rule were read again on 2026-12-22; the invalidation table and the usage field names were last read on 2026-08-07. The page stamps each block with its own date.
 
-- Write multipliers (1.25x for the 5-minute TTL, 2x for the 1-hour TTL) and the 0.1x read multiplier - https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Write multipliers (1.25x for the 5-minute TTL, 2x for the 1-hour TTL) and the read multiplier: 0.025x on Fable and Mythos 5.1 and 5.2, 0.05x on Opus and Sonnet 5.5 and 5.6, 0.1x on every other model - https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 - The full minimum cacheable prefix table, and that those minimums apply on every platform where each model is available - same source
 - The maximum of 4 explicit breakpoints, and that automatic caching on top of 4 existing explicit breakpoints returns a 400 - same source
 - The 20-block lookback window, checking at most 20 positions per breakpoint and counting the breakpoint itself as the first - same source
@@ -101,11 +101,11 @@ Confirmed on 2026-08-07 against these primary sources, and stamped with that dat
 - That the lifetime is measured from the start of the request that writes or reads the entry, not from the end of its response - same source
 - The `usage` field names and the `cache_creation` per-tier breakdown - same source
 - The mixed-TTL ordering rule: both tiers may appear in one request, but entries with a longer TTL must come before shorter ones - same source
-- That `cache_read_input_tokens` do not count toward ITPM for most models, the one documented model that does count them (Claude Haiku 3.5, carrying the dagger marker in the rate-limit tables), and that `input_tokens` means only the tokens after the last cache breakpoint - https://platform.claude.com/docs/en/api/rate-limits
+- That `cache_read_input_tokens` do not count toward ITPM for most models, the one model documented on 2026-08-07 as counting them (Claude Haiku 3.5, no longer listed on that page), and that `input_tokens` means only the tokens after the last cache breakpoint - https://platform.claude.com/docs/en/api/rate-limits
 - The worked ITPM example the tool's formula reproduces: a 2,000,000 ITPM limit at an 80% hit rate is 10,000,000 effective input tokens per minute - same source
-- Base input price per million tokens for every model in the rates block - https://platform.claude.com/docs/en/about-claude/models/overview
+- Base input price per million tokens for every model in the rates block - https://platform.claude.com/docs/en/about-claude/pricing
 
-Two notes on the rates block. Haiku 3.5 is retired on the Claude API and still served on Amazon Bedrock and Google Cloud; it is kept because it is the one documented ITPM exception, and its price row carries that caveat. The documented minimum-prefix table also covers Mythos Preview (2,048) and Opus 4.1, Opus 4 and Sonnet 4 (1,024); those are listed under `models_documented_elsewhere` rather than in the model selector, because this tool ships no verified price for them.
+Two notes on the rates block. Haiku 3.5 is retired on the Claude API and still served on Amazon Bedrock and Google Cloud; it is kept because it is the one documented ITPM exception, and its price row carries that caveat. The documented minimum-prefix table also covers Mythos Preview (2,048) and Opus 4.1 (1,024), and covered Opus 4 and Sonnet 4 (1,024) on 2026-08-07; those are listed under `models_documented_elsewhere` rather than in the model selector, because this tool ships no verified price for them.
 
 Every one of those values lives in the editable rates block on the page rather than in the code, so you can correct a stale row yourself and the answers update with it. Prices and floors change; the byte-level diagnosis does not depend on any of them.
 

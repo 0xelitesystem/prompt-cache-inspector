@@ -382,7 +382,7 @@ A whole curl invocation works too - the tool will pull the JSON out and tell you
   </div>
   <p class="small">Every priced number and every floor verdict on this page is computed from the block below. Nothing is hardcoded in the logic. If a value changes, edit it here and the answers change with it - including the break-even count, which is <em>derived</em> from the multipliers rather than baked in.</p>
   <div class="note rates small">
-    <p><strong>Confirmed 2026-08-07</strong> against
+    <p><strong>Confirmed 2026-12-22</strong> against
       <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="nofollow noopener">platform.claude.com prompt caching</a>
       and
       <a href="https://platform.claude.com/docs/en/api/rate-limits" rel="nofollow noopener">platform.claude.com rate limits</a>.
@@ -1524,12 +1524,12 @@ function truncateForDisplay(text, head, tail) {
 }
 
 /* ============================================================
-   DEFAULT RATES  (confirmed 2026-08-07 against the linked docs)
+   DEFAULT RATES  (confirmed 2026-12-22 against the linked docs)
    ============================================================ */
 
 function defaultRates() {
   return {
-    as_of: '2026-08-07',
+    as_of: '2026-12-22',
     source_prompt_caching: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching',
     source_rate_limits: 'https://platform.claude.com/docs/en/api/rate-limits',
     write_multiplier_5m: 1.25,
@@ -1540,6 +1540,15 @@ function defaultRates() {
     ttl_seconds: { '5m': 300, '1h': 3600 },
     chars_per_token: { min: 3.2, max: 4.4 },
     models: {
+      'claude-opus-5-6':   { label: 'Opus 5.6',   min_cacheable_tokens: 512,  base_input_per_mtok: 4,   read_multiplier: 0.05, cache_read_counts_toward_itpm: false },
+      'claude-opus-5-5':   { label: 'Opus 5.5',   min_cacheable_tokens: 512,  base_input_per_mtok: 4,   read_multiplier: 0.05, cache_read_counts_toward_itpm: false },
+      'claude-sonnet-5-6': { label: 'Sonnet 5.6', min_cacheable_tokens: 512,  base_input_per_mtok: 2,   read_multiplier: 0.05, cache_read_counts_toward_itpm: false },
+      'claude-sonnet-5-5': { label: 'Sonnet 5.5', min_cacheable_tokens: 512,  base_input_per_mtok: 2,   read_multiplier: 0.05, cache_read_counts_toward_itpm: false },
+      'claude-haiku-5-5':  { label: 'Haiku 5.5',  min_cacheable_tokens: 512,  base_input_per_mtok: 0.1, cache_read_counts_toward_itpm: false, price_note: 'This is the price for prompts up to 100,000 tokens. Longer prompts cost 0.50 per MTok, cached tokens included in the length.' },
+      'claude-fable-5-2':  { label: 'Fable 5.2',  min_cacheable_tokens: 512,  base_input_per_mtok: 8,   read_multiplier: 0.025, cache_read_counts_toward_itpm: false },
+      'claude-fable-5-1':  { label: 'Fable 5.1',  min_cacheable_tokens: 512,  base_input_per_mtok: 10,  read_multiplier: 0.025, cache_read_counts_toward_itpm: false },
+      'claude-mythos-5-2': { label: 'Mythos 5.2', min_cacheable_tokens: 512,  base_input_per_mtok: 8,   read_multiplier: 0.025, cache_read_counts_toward_itpm: false },
+      'claude-mythos-5-1': { label: 'Mythos 5.1', min_cacheable_tokens: 512,  base_input_per_mtok: 10,  read_multiplier: 0.025, cache_read_counts_toward_itpm: false },
       'claude-opus-5':     { label: 'Opus 5',     min_cacheable_tokens: 512,  base_input_per_mtok: 5,    cache_read_counts_toward_itpm: false },
       'claude-fable-5':    { label: 'Fable 5',    min_cacheable_tokens: 512,  base_input_per_mtok: 10,   cache_read_counts_toward_itpm: false },
       'claude-mythos-5':   { label: 'Mythos 5',   min_cacheable_tokens: 512,  base_input_per_mtok: 10,   cache_read_counts_toward_itpm: false },
@@ -1547,14 +1556,14 @@ function defaultRates() {
       'claude-opus-4-7':   { label: 'Opus 4.7',   min_cacheable_tokens: 2048, base_input_per_mtok: 5,    cache_read_counts_toward_itpm: false },
       'claude-opus-4-6':   { label: 'Opus 4.6',   min_cacheable_tokens: 4096, base_input_per_mtok: 5,    cache_read_counts_toward_itpm: false },
       'claude-opus-4-5':   { label: 'Opus 4.5',   min_cacheable_tokens: 4096, base_input_per_mtok: 5,    cache_read_counts_toward_itpm: false },
-      'claude-sonnet-5':   { label: 'Sonnet 5',   min_cacheable_tokens: 1024, base_input_per_mtok: 2,    cache_read_counts_toward_itpm: false, price_note: 'Introductory rate through 2026-08-31; 3 per MTok from 2026-09-01.' },
+      'claude-sonnet-5':   { label: 'Sonnet 5',   min_cacheable_tokens: 1024, base_input_per_mtok: 2,    cache_read_counts_toward_itpm: false },
       'claude-sonnet-4-6': { label: 'Sonnet 4.6', min_cacheable_tokens: 1024, base_input_per_mtok: 3,    cache_read_counts_toward_itpm: false },
-      'claude-sonnet-4-5': { label: 'Sonnet 4.5', min_cacheable_tokens: 1024, base_input_per_mtok: 3,    cache_read_counts_toward_itpm: false },
+      'claude-sonnet-4-5': { label: 'Sonnet 4.5', min_cacheable_tokens: 1024, base_input_per_mtok: 3,    cache_read_counts_toward_itpm: false, price_note: 'Retired, except on Amazon Bedrock.' },
       'claude-haiku-4-5':  { label: 'Haiku 4.5',  min_cacheable_tokens: 4096, base_input_per_mtok: 1,    cache_read_counts_toward_itpm: false },
-      'claude-haiku-3-5':  { label: 'Haiku 3.5',  min_cacheable_tokens: 2048, base_input_per_mtok: 0.8,  cache_read_counts_toward_itpm: true,  itpm_note: 'Documented exception: this model does count cache reads toward ITPM.', price_note: 'Retired on the Claude API; still served on Amazon Bedrock and Google Cloud. The price here is its last published Claude API rate - check your own platform before relying on it.' }
+      'claude-haiku-3-5':  { label: 'Haiku 3.5',  min_cacheable_tokens: 2048, base_input_per_mtok: 0.8,  cache_read_counts_toward_itpm: true,  itpm_note: 'Documented on 2026-08-07 as the one model that counts cache reads toward ITPM. The rate limits page no longer lists it.', price_note: 'Retired on the Claude API; still served on Amazon Bedrock and Google Cloud. The price here is its last published Claude API rate - check your own platform before relying on it.' }
     },
     models_documented_elsewhere: {
-      note: 'Documented minimums for models this tool does not ship a price for. Floors confirmed on the same date as the rest of this block.',
+      note: 'Documented minimums for models this tool does not ship a price for. Opus 4 and Sonnet 4 were in the table on 2026-08-07 and have since left it.',
       'claude-mythos-preview': 2048,
       'claude-opus-4-1': 1024,
       'claude-opus-4': 1024,
@@ -1877,6 +1886,7 @@ function buildSampleBodies() {
         label: 'Custom',
         floor: Math.max(0, safeNum($('customFloor').value, 0)),
         price: Math.max(0, safeNum($('customPrice').value, 0)),
+        readMultiplier: readMultiplier(),
         countsCacheReads: false,
         note: 'Custom floor and price supplied by you, not from the rates table.'
       };
@@ -1884,13 +1894,14 @@ function buildSampleBodies() {
     var models = ratesModels();
     var m = lookupGet(models, key);
     if (!m || typeof m !== 'object') {
-      return { key: key, label: key, floor: 0, price: 0, countsCacheReads: false, note: 'This model key is not in the rates block.' };
+      return { key: key, label: key, floor: 0, price: 0, readMultiplier: readMultiplier(), countsCacheReads: false, note: 'This model key is not in the rates block.' };
     }
     return {
       key: key,
       label: typeof m.label === 'string' ? m.label : key,
       floor: safeNum(m.min_cacheable_tokens, 0),
       price: safeNum(m.base_input_per_mtok, 0),
+      readMultiplier: safeNum(m.read_multiplier, readMultiplier()),
       countsCacheReads: m.cache_read_counts_toward_itpm === true,
       note: [m.price_note, m.itpm_note].filter(Boolean).join(' ')
     };
@@ -2421,7 +2432,7 @@ function buildSampleBodies() {
     var prefixTokens = prefixBand.mid;
     var suffixTokens = suffixBand.mid;
     var w = writeMultiplier(ttlKey);
-    var r = readMultiplier();
+    var r = model.readMultiplier;
     var be = breakEvenRequests(w, r);
     var price = model.price;
 
